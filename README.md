@@ -1,29 +1,21 @@
-# HUMANITY 2046
-**Nuit de l’Info 2026 · Musée des réussites de l’humanité · Défi D de SMAO#LAB**
+# HUMANITY 2046 · Nuit de l’Info 2026
+**Défi D · SMAO#LAB**
 
-## Sujet et visite
-Neuf salles associent chacune un fait documenté à un futur imaginé. Explorez les 18 pièces de 2006 à 2046 par la frise, le globe ou les quatre parcours prédéfinis de NOVA. La galerie du futur rassemble les neuf visions.
+Sur Linux x86-64 avec Node 24, npm, DUB et DMD, lancez `sh build.sh && ./server`. Avec LDC, utilisez `sh build.sh --compiler=ldc2 && ./server`. Ouvrez http://127.0.0.1:8082. Si le port est occupé, lancez `./server --port 8090` et ouvrez http://127.0.0.1:8090.
 
-Le musée s’ouvre en français. L’anglais, la navigation au clavier et un mode léger sont disponibles. Le passeport conserve les favoris, les badges et les messages dans le navigateur. Cinq pièces visitées débloquent un certificat imprimable. Le livre d’or signale les messages vides et la réinitialisation demande confirmation.
+## 1. Sujet et fonctionnalités
+Neuf salles associent faits sourcés et futurs imaginés de 2006 à 2046. Explorez les 18 pièces par la frise, le globe ou NOVA. Le musée propose le français par défaut, l’anglais, un mode léger et une navigation au clavier. Le passeport et le livre d’or restent dans le navigateur.
 
-## Lancement local
-Sous Linux x86-64, installez Node 24 avec npm et DMD avec DUB. Exécutez ces commandes à la racine du dépôt.
+## 2. Qualité et organisation du code
+Les sept modules de [source/](source/) séparent données, sélection et service HTTP. Les tests accompagnent les fonctions. D représente **761 lignes sur 2 021 (37,7 %)** selon `wc -l source/*.d app/*.ts app/*.tsx`, tests, textes et lignes vides inclus, hors CSS et fichiers générés.
 
-```sh
-npm ci && dub test && dub build && npm run check && npm run build
-./server
-```
+## 3. Usage du langage D
+Structures, contrats et énumérations modélisent la collection immuable. Un template vérifie les traductions. `std.algorithm` filtre et trie les pièces. `std.socket` gère les connexions.
 
-Ouvrez http://127.0.0.1:8082. Si le port est occupé, lancez `./server --port 8090` et ouvrez http://127.0.0.1:8090. Avec LDC, ajoutez `--compiler=ldc2` à `dub test` et `dub build`.
+## 4. Architecture et modularité
+[React](app/data.ts) charge `/api/salles` et `/api/parcours`. Dans la frise, cherchez « solaire ». La route `/api/recherche` renvoie deux pièces. Les modules http et router transmettent les critères à selection. Le paramètre `room` va de 0 à 8. Sans API, le navigateur filtre les exports de catalogue et parcours inclus dans `out/`.
 
-## Code et usage de D
-Les sept modules de [source/](source/) séparent catalogue, filtres, parcours, HTTP, routage, fichiers et démarrage. D utilise des données immuables, des contrats, des énumérations et un template de validation bilingue.
+## 5. Robustesse et gestion des erreurs
+Le serveur local de démonstration vérifie les exports, limite les connexions à huit et la lecture à 5 s et 8 Kio. Il renvoie les erreurs 400, 404, 405, 408 et 431. `scope(exit)` libère les ressources.
 
-**761 lignes de D sur 2 021 (37,7 %)** selon `wc -l source/*.d app/*.ts app/*.tsx`, tests et lignes vides inclus, hors CSS et fichiers générés.
-
-## Architecture et robustesse
-[Next.js](app/) interroge le serveur local de démonstration en D. Essayez `/api/recherche?q=solaire`, `/api/parcours` ou `/api/salles?room=4&year=2032&continent=Afrique` (`room` va de 0 à 8).
-
-Le serveur vérifie les exports, limite les connexions à huit et la lecture à 5 s et 8 Kio. En hébergement statique, publiez le contenu de `out/`. Sans API, le navigateur filtre les données exportées par D.
-
-Code sous [licence MIT](LICENSE). Les [médias tiers](CREDITS.md) conservent leurs propres conditions d’utilisation.
+[Licence MIT du code](LICENSE) · [Crédits et conditions des médias tiers](CREDITS.md)
