@@ -1,7 +1,9 @@
 # HUMANITY 2046 · Nuit de l’Info 2026
 **Défi D · SMAO#LAB**
 
-Sur Linux x86-64 avec Node 24, npm, DUB et DMD, lancez `sh build.sh && ./server`. Avec LDC, utilisez `sh build.sh --compiler=ldc2 && ./server`. Ouvrez http://127.0.0.1:8082. Si le port est occupé, lancez `./server --port 8090` et ouvrez http://127.0.0.1:8090.
+**Windows x64** — Suivez le [guide Ubuntu sous WSL](WINDOWS.md), puis exécutez les commandes Linux dans Ubuntu.
+
+**Linux x86-64** — Avec Node 24, npm, DUB et DMD, lancez `sh build.sh && ./server`. Avec LDC, utilisez `sh build.sh --compiler=ldc2 && ./server`. Ouvrez http://127.0.0.1:8082. Si le port est occupé, lancez `./server --port 8090` et ouvrez http://127.0.0.1:8090.
 
 ## 1. Sujet et fonctionnalités
 Neuf salles associent faits sourcés et futurs imaginés de 2006 à 2046. Explorez les 18 pièces par la frise, le globe ou NOVA. Le musée propose le français par défaut, l’anglais, un mode léger et une navigation au clavier. Le passeport et le livre d’or restent dans le navigateur.
