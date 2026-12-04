@@ -1,0 +1,4 @@
+name "humanity"
+targetName "server"
+targetType "executable"
+mainSourceFile "source/app.d"

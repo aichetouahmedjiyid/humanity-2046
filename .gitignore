@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+/server
+/exporter
+/server-test
+
+.dub/
+*.o
+/humanity-test-*
+/public/catalogue.json
+/public/parcours.json
+/next-env.d.ts
