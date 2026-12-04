@@ -7,7 +7,7 @@ Neuf salles associent chacune un fait documenté à un futur imaginé. Explorez 
 Le musée s’ouvre en français. L’anglais, la navigation au clavier et un mode léger sont disponibles. Le passeport conserve les favoris, les badges et les messages dans le navigateur. Cinq pièces visitées débloquent un certificat imprimable. Le livre d’or signale les messages vides et la réinitialisation demande confirmation.
 
 ## Lancement local
-Sous Linux x86-64, installez Node 24 avec npm et DMD avec DUB. Depuis la racine du dépôt, lancez les tests, la compilation et le serveur.
+Sous Linux x86-64, installez Node 24 avec npm et DMD avec DUB. Exécutez ces commandes à la racine du dépôt.
 
 ```sh
 npm ci && dub test && dub build && npm run check && npm run build
@@ -24,4 +24,6 @@ Les sept modules de [source/](source/) séparent catalogue, filtres, parcours, H
 ## Architecture et robustesse
 [Next.js](app/) interroge le serveur local de démonstration en D. Essayez `/api/recherche?q=solaire`, `/api/parcours` ou `/api/salles?room=4&year=2032&continent=Afrique` (`room` va de 0 à 8).
 
-Le serveur vérifie les exports, limite les connexions à huit et la lecture à 5 s et 8 Kio. En hébergement statique, publiez le contenu de `out/`. Sans API, le navigateur filtre les données exportées par D. [Crédits](CREDITS.md)
+Le serveur vérifie les exports, limite les connexions à huit et la lecture à 5 s et 8 Kio. En hébergement statique, publiez le contenu de `out/`. Sans API, le navigateur filtre les données exportées par D.
+
+Code sous [licence MIT](LICENSE). Les [médias tiers](CREDITS.md) conservent leurs propres conditions d’utilisation.
